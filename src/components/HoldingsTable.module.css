@@ -1,0 +1,207 @@
+.tableContainer {
+  background: var(--bg-card-dark);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .tableContainer {
+    border-radius: var(--radius-lg);
+  }
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+@media (max-width: 768px) {
+  .tableHeader {
+    padding: 1rem 1.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+.tableTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 1rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--bg-table);
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+@media (max-width: 768px) {
+  .table th {
+    padding: 0.875rem 1rem;
+  }
+}
+
+.table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .table td {
+    padding: 0.875rem 1rem;
+  }
+}
+
+.table tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tr:hover {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+.table tr.selected {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Checkbox Styling */
+.checkboxContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  appearance: none;
+  background-color: transparent;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--border-glow);
+  border-radius: 0.25rem;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkbox:hover {
+  border-color: var(--accent-blue-hover);
+}
+
+.checkbox::before {
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--bg-main);
+  background-color: white;
+  transform-origin: bottom left;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.checkbox:checked {
+  background-color: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+.checkbox:checked::before {
+  transform: scale(1);
+}
+
+/* Asset Column */
+.assetInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.assetLogo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-light);
+}
+
+.assetDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.assetCoin {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.assetName {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Default columns */
+.subtext {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.positive {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.negative {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.amountToSell {
+  font-weight: 600;
+  color: var(--accent-blue);
+  background: var(--accent-blue-glow);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  display: inline-block;
+  font-size: 0.875rem;
+}
