@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useTaxHarvestingData } from './hooks/useTaxHarvestingData';
 import PreHarvestingCard from './components/PreHarvestingCard';
 import AfterHarvestingCard from './components/AfterHarvestingCard';
